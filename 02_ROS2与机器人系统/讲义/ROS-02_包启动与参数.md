@@ -20,8 +20,12 @@
 | [Creating a package](https://github.com/ros2/ros2_documentation/blob/jazzy/source/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.rst) | ament_python 组成、package.xml、setup.py/setup.cfg |
 | [Python 参数教程](https://github.com/ros2/ros2_documentation/blob/jazzy/source/Tutorials/Beginner-Client-Libraries/Using-Parameters-In-A-Class-Python.rst) | declare/get、启动覆盖、descriptor；注意示例自己的更新行为 |
 | [Creating launch files](https://github.com/ros2/ros2_documentation/blob/jazzy/source/Tutorials/Intermediate/Launch/Creating-Launch-Files.rst) | 启动多个节点、namespace、参数与命令行参数 |
+| [Understanding parameters](https://github.com/ros2/ros2_documentation/blob/jazzy/source/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.rst) | `param list/get/set/dump/load`、YAML 键名必须匹配节点名；第 3、4 题查参数用 |
+| [Launch for large projects](https://github.com/ros2/ros2_documentation/blob/jazzy/source/Tutorials/Intermediate/Launch/Using-ROS2-Launch-For-Large-Projects.rst) | launch argument、从 YAML 载参数、通配符、namespace、parameter overrides；第 4 题用 |
 
 W02 先 Python 包与最小 launch；C++ 的 CMake/ament_cmake 组织随 W05 的官方模板补。
+
+六篇的逐块双语对照见 [ROS-02_官方教程双语.md](ROS-02_官方教程双语.md)（英文骨架在 [ROS-02_英文骨架.md](ROS-02_英文骨架.md)）。`[n]` 编号每篇从 1 起，讲义里说“第 3 篇 [12]”就是对照表里那一行。
 
 ## 启动链要画到函数调用
 
