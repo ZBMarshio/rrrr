@@ -4,23 +4,27 @@ from sensor_msgs.msg import JointState
 
 def positions_in_order(msg, expected_names):
     """校验一条 JointState，并按 expected_names 的顺序返回新的 float 列表。"""
+
+    # 读取关节名称并检查关节信息是否缺失、重复
     names = list(msg.name)
-    if not names or len(names) != len(set(names)):
+    if not names or len(names) != len(set(names)):  # 防空和防重复
         raise ValueError("empty or duplicate joint names")
-    if len(msg.position) != len(names):
+    if len(msg.position) != len(names): # position作为必要元素也要检查，velocity和effort可选
         raise ValueError("position/name length mismatch")
     if len(expected_names) != len(set(expected_names)):
         raise ValueError("duplicate expected names")
 
-    for field in ("position", "velocity", "effort"):
+    # 读取并判断"position", "velocity", "effort"的合理性
+    for field in ("position", "velocity", "effort"):    # 用getattr配合for循环直接读取msg中三个属性的数值
         values = list(getattr(msg, field))
-        if values and len(values) != len(names):
+        if values and len(values) != len(names):    # 如果不为空时，数量应该匹配
             raise ValueError(f"{field} length mismatch")
-        if not all(math.isfinite(float(v)) for v in values):
+        if not all(math.isfinite(float(v)) for v in values):    # 判断数值合理性
             raise ValueError(f"non-finite {field}")
 
+    # 重新映射
     by_name = dict(zip(names, msg.position))
-    missing = set(expected_names) - by_name.keys()
+    missing = set(expected_names) - by_name.keys()  # 排查差集
     if missing:
         raise ValueError(f"missing joints: {sorted(missing)}")
 
