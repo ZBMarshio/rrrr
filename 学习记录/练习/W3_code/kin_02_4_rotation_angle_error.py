@@ -19,18 +19,18 @@ def rotation_angle_error(R1: np.ndarray, R2: np.ndarray, degrees: bool = False) 
     angle_rad = float(np.arccos(cos_theta))
     return np.degrees(angle_rad) if degrees else angle_rad
 
-deg1, deg2 = 179.0, -179.0
 
-# 直接角度相减
-direct_diff = abs(deg1 - deg2)
+if __name__ == "__main__":
+    deg1, deg2 = 179.0, -179.0
 
-# 通过旋转矩阵计算最小旋转角差
-R1 = Rz(np.deg2rad(deg1))
-R2 = Rz(np.deg2rad(deg2))
-min_diff_deg = rotation_angle_error(R1, R2, degrees=True)
-min_diff_rad = rotation_angle_error(R1, R2, degrees=False)
+    # 直接角度相减
+    direct_diff = abs(deg1 - deg2)
 
-print(f"直接角度相减结果: {direct_diff:.2f}°")
-print(f"旋转矩阵最小角差: {min_diff_deg:.2f}° ({min_diff_rad:.6f} rad)")
+    # 通过旋转矩阵计算最小旋转角差
+    R1 = Rz(np.deg2rad(deg1))
+    R2 = Rz(np.deg2rad(deg2))
+    min_diff_deg = rotation_angle_error(R1, R2, degrees=True)
+    min_diff_rad = rotation_angle_error(R1, R2, degrees=False)
 
-
+    print(f"直接角度相减结果: {direct_diff:.2f}°")
+    print(f"旋转矩阵最小角差: {min_diff_deg:.2f}° ({min_diff_rad:.6f} rad)")
