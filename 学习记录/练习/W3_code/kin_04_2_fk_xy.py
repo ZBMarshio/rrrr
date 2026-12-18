@@ -4,7 +4,7 @@ from kin_02_1_Rz import Rz
 np.set_printoptions(precision=4, suppress=True)
 
 L1 = 0.3
-L2 = 0.2
+L2 = 0.25
 
 def Tx(tx):
     T = np.eye(3)
